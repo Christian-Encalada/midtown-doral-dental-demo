@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Midtown Doral Dental | Comprehensive Dental Care & Onsite Lab in Doral, FL',
+  description = 'Midtown Doral Dental at 7885 NW 107th Ave, Suite 5, Doral, FL 33178. Preventive, cosmetic, implant, pediatric, orthodontic, and emergency dental care with an onsite dental lab. Hablamos Español.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-canvas text-ink selection:bg-accent-soft selection:text-accent-dark">
+    <slot />
+  </body>
+</html>
